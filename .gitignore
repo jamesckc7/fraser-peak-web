@@ -1,0 +1,22 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python & Node
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+
+# Internal Business Strategy, Prospect Lists & Legal Checklists (keep out of Public GitHub Pages repo)
+ops/
+rdq/
+docs/research/

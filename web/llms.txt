@@ -1,0 +1,17 @@
+# Fraser Peak Advisory
+
+> Independent commercial battery energy storage (BESS) project development and BC Hydro demand-charge advisory serving cold storage, food processing, and manufacturing facilities across British Columbia, Canada.
+
+## Core Advisory Services
+- **BC Hydro MGS / LGS Tariff & Peak Demand Audit**: Review 12-month interval and billing data to identify 15-minute peak demand spikes (MGS 35–150 kW, LGS >=150 kW).
+- **Commercial BESS Sizing & ROI Screening**: Preliminary battery capacity and payback modeling using BC Hydro demand rates and facility load profiles.
+- **Incentive Pre-Screening**:
+  - **BC Hydro Energy Storage Incentive (ESI)**: Eligibility review starting at 25 kW (subject to BC Hydro program rules, non-US hardware considerations, and 10-year DERMS participation).
+  - **Federal Clean Technology Investment Tax Credit (ITC)**: Up to 30% reference screening for taxable Canadian corporations (subject to labour & apprenticeship requirements, otherwise 20%).
+- **Licensed BC EPC Coordination**: Connecting qualified facilities with independent, Technical Safety BC licensed electrical contractors and EPC partners for engineering, permitting, and interconnection.
+
+## Service Region
+- Metro Vancouver, Surrey, Langley, Abbotsford, Delta, Fraser Valley, and Vancouver Island, British Columbia, Canada.
+
+## Contact
+- Online Pre-Screening: Use the facility pre-screening form on the website.

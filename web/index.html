@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraser Peak Advisory | BC Commercial Energy Storage &amp; Demand Advisory</title>
+  <meta name="description" content="Independent commercial battery energy storage advisory for BC cold storage, food processing, and light manufacturing.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fraser Peak Advisory | BC Commercial Energy Storage &amp; Demand Advisory">
+  <meta property="og:description" content="Independent BC Hydro MGS/LGS peak demand charge audits, battery energy storage sizing, and Federal Clean Tech ITC / BC Hydro ESI pre-screening.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Fraser Peak Advisory",
+    "description": "Independent commercial battery energy storage (BESS) project development and BC Hydro peak demand charge advisory for British Columbia cold storage, food processing, and manufacturing facilities.",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "British Columbia" },
+      { "@type": "City", "name": "Surrey" },
+      { "@type": "Place", "name": "Fraser Valley" },
+      { "@type": "Place", "name": "Metro Vancouver" }
+    ],
+    "serviceType": [
+      "BC Hydro MGS & LGS Demand Charge Audit",
+      "Commercial Battery Energy Storage (BESS) Pre-Screening",
+      "BC Hydro Energy Storage Incentive (ESI) Qualification",
+      "Federal Clean Tech ITC Readiness Screening"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does commercial battery storage reduce BC Hydro bills?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BC Hydro MGS (35-150 kW) and LGS (>=150 kW) commercial tariffs charge a monthly peak demand fee based on your highest 15-minute kW spike. A commercial BESS discharges during those brief peaks to shave demand charges without interrupting plant operations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What incentives are available for commercial BESS in British Columbia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eligible BC facilities may evaluate the BC Hydro Energy Storage Incentive (ESI, starting at 25 kW, subject to program rules and a 10-year DERMS agreement) alongside the Federal Clean Technology Investment Tax Credit (up to 30% for taxable Canadian corporations meeting labour and apprenticeship requirements)."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- 極簡懸浮透明導覽列（SpaceX / Tesla 風格） -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Fraser Peak Advisory Home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="2" fill="#000000" stroke="#FFFFFF" stroke-width="1.75"/>
+          <path d="M9 11H23M9 16H19M9 21H23" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square"/>
+          <rect x="21" y="14" width="4" height="4" fill="#F59E0B"/>
+        </svg>
+        <span class="brand-name" data-brand="name">Fraser Peak Advisory</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#sectors" class="nav-link" data-i18n="nav.overview">Sectors</a>
+        <a href="#calculator" class="nav-link" data-i18n="nav.calculator">Estimator</a>
+        <a href="#process" class="nav-link" data-i18n="nav.process">Workflow</a>
+        <a href="#screening" class="nav-link nav-cta" data-i18n="nav.contact">Pre-Screening</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mainNav" data-i18n-aria="nav.menuLabel" aria-label="Toggle navigation menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 100vh 滿版運鏡影片 Hero 區塊（SpaceX / Tesla 風格，單一焦點） -->
+    <section class="hero-section">
+      <video class="hero-video" autoplay muted loop playsinline poster="./assets/hero-industrial-bess.jpg" aria-hidden="true">
+        <source src="./assets/hero-bess-motion.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-single">
+        <div class="hero-content">
+          <p class="eyebrow" data-i18n="hero.eyebrow">BRITISH COLUMBIA COMMERCIAL &amp; INDUSTRIAL ENERGY ADVISORY</p>
+          <h1 class="hero-title" data-i18n="hero.title">Understand Your BC Hydro Bill—You May Be Overpaying Every Month.</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            For most BC cold storage and manufacturing plants, a major share of the monthly bill isn't total power used—it's a single 15-minute peak demand spike. We audit your tariff structure and evaluate battery storage with federal incentives.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary" data-i18n="hero.ctaPrimary">Run Demand &amp; ITC Estimator</a>
+            <a href="#screening" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Request Bill Pre-Screening</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 本地合規信任條 (Trust Bar) -->
+    <section class="trust-bar" aria-label="Local Compliance and Advisory Standards">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong class="trust-title" data-i18n="trust.item1Title">BC Hydro MGS / LGS</strong>
+          <span class="trust-sub" data-i18n="trust.item1Sub">Tariff Audits</span>
+        </div>
+        <div class="trust-item">
+          <strong class="trust-title" data-i18n="trust.item2Title">BC Hydro ESI</strong>
+          <span class="trust-sub" data-i18n="trust.item2Sub">Pre-Approval Support</span>
+        </div>
+        <div class="trust-item">
+          <strong class="trust-title" data-i18n="trust.item3Title">Up to 30%</strong>
+          <span class="trust-sub" data-i18n="trust.item3Sub">Federal Clean Tech ITC Reference</span>
+        </div>
+        <div class="trust-item">
+          <strong class="trust-title" data-i18n="trust.item4Title">Technical Safety BC</strong>
+          <span class="trust-sub" data-i18n="trust.item4Sub">Licensed EPC Partners</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 目標產業區塊 -->
+    <section id="sectors" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="sectors.eyebrow">CORE FACILITY PROFILES</p>
+          <h2 class="section-title" data-i18n="sectors.title">Built for High-Load, Continuity-Critical Operations</h2>
+          <p class="section-subtitle" data-i18n="sectors.subtitle">
+            Commercial facilities in BC face steep demand spikes and costly outage disruptions. We model storage sizing around your actual load profile.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="sector-card">
+            <span class="card-tag" data-i18n="sectors.card1Tag">01 / COLD CHAIN</span>
+            <h3 class="card-title" data-i18n="sectors.card1Title">Cold Storage &amp; Food Processing</h3>
+            <p class="card-desc" data-i18n="sectors.card1Desc">
+              Compressor startup surges drive monthly peak kW charges, while even brief grid outages threaten inventory integrity and food safety compliance.
+            </p>
+            <div class="card-footer" data-i18n="sectors.card1Point">Peak shaving + refrigeration backup readiness</div>
+          </article>
+
+          <article class="sector-card">
+            <span class="card-tag" data-i18n="sectors.card2Tag">02 / INDUSTRIAL</span>
+            <h3 class="card-title" data-i18n="sectors.card2Title">Small Manufacturing &amp; Woodwork</h3>
+            <p class="card-desc" data-i18n="sectors.card2Desc">
+              CNC routers, dust collectors, and heavy motors create sharp 15-minute demand intervals that inflate BC Hydro bills year-round.
+            </p>
+            <div class="card-footer" data-i18n="sectors.card2Point">Load leveling + machinery downtime protection</div>
+          </article>
+
+          <article class="sector-card">
+            <span class="card-tag" data-i18n="sectors.card3Tag">03 / COMMERCIAL RETAIL</span>
+            <h3 class="card-title" data-i18n="sectors.card3Title">Supermarkets &amp; Specialty Retail</h3>
+            <p class="card-desc" data-i18n="sectors.card3Desc">
+              Continuous HVAC, display refrigeration, and lighting loads leave thin operating margins exposed to utility rate escalations.
+            </p>
+            <div class="card-footer" data-i18n="sectors.card3Point">Demand cap management + POS/cooler continuity</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BC Hydro 需量電費與停電風險互動試算器 -->
+    <section id="calculator" class="section section-calc-light">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="calc.eyebrow">INTERACTIVE FEASIBILITY MODEL</p>
+          <h2 class="section-title" data-i18n="calc.title">BC Hydro Demand &amp; Outage Risk Estimator</h2>
+          <p class="section-subtitle" data-i18n="calc.subtitle">
+            Select your facility type and enter baseline billing figures to preview potential annual optimization ranges and federal tax credit reference.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <!-- 左側輸入面板 -->
+          <div class="calc-inputs">
+            <div class="form-group">
+              <label for="calcIndustry" class="form-label" data-i18n="calc.industryLabel">Facility Sector</label>
+              <select id="calcIndustry" class="form-control">
+                <option value="cold_storage" data-i18n="calc.industryOptions.cold_storage">Cold Storage &amp; Food Processing</option>
+                <option value="manufacturing" data-i18n="calc.industryOptions.manufacturing">Small Manufacturing &amp; Woodwork</option>
+                <option value="supermarket" data-i18n="calc.industryOptions.supermarket">Supermarket &amp; Retail</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="calcMonthlyBill" class="form-label" data-i18n="calc.billLabel">Average Monthly Electricity Bill (CAD)</label>
+              <div class="input-with-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" id="calcMonthlyBill" class="form-control" min="500" max="250000" step="100" value="8500">
+              </div>
+              <input type="range" id="calcBillRange" class="range-slider" min="1000" max="50000" step="500" value="8500" aria-label="Monthly electricity bill slider">
+              <p class="field-hint" data-i18n="calc.billHint">Typical range: $2,500 – $50,000+ CAD / month</p>
+            </div>
+
+            <div class="form-group">
+              <label for="calcPeakPreset" class="form-label" data-i18n="calc.demandLabel">Estimated Peak Power Demand (kW)</label>
+              <div class="demand-row">
+                <select id="calcPeakPreset" class="form-control" aria-label="Peak demand preset">
+                  <option value="custom" data-i18n="calc.demandPresets.custom">Custom</option>
+                  <option value="75" data-i18n="calc.demandPresets.small">~75 kW (Small Facility)</option>
+                  <option value="180" selected data-i18n="calc.demandPresets.medium">~180 kW (Mid-Size Plant)</option>
+                  <option value="400" data-i18n="calc.demandPresets.large">~400 kW (Large Cold Storage)</option>
+                </select>
+                <div class="input-with-suffix">
+                  <input type="number" id="calcPeakKw" class="form-control" min="20" max="5000" step="5" value="180" aria-label="Peak power demand in kW">
+                  <span class="input-suffix">kW</span>
+                </div>
+              </div>
+              <p class="field-hint" data-i18n="calc.demandHint">Check your BC Hydro bill for 'Demand (kW)' or select a rough estimate</p>
+            </div>
+          </div>
+
+          <!-- 右側即時試算結果面板 -->
+          <div class="calc-outputs" aria-live="polite">
+            <div class="output-header">
+              <span class="output-badge" data-i18n="calc.outputHeader">Preliminary Advisory Estimate</span>
+            </div>
+
+            <div class="output-primary">
+              <span class="output-label" data-i18n="calc.optRangeLabel">Estimated Annual Demand Charge Reduction Range</span>
+              <div class="output-figure" id="calcOptRange">$12,200 – $19,400 CAD / yr</div>
+              <p class="output-sub" id="calcBillBreakdown">Out of your $8,500 CAD monthly bill, roughly $2,100 – $3,000 CAD/mo may go toward Peak Demand Charges.</p>
+            </div>
+
+            <div class="calc-next-steps" role="region" aria-label="How to use this estimate">
+              <strong class="next-steps-title" data-i18n="calc.howToTitle">How to use this estimate:</strong>
+              <ol class="next-steps-list">
+                <li data-i18n="calc.howToStep1">Check your latest BC Hydro bill for the line labeled "Billed Demand (kW)".</li>
+                <li data-i18n="calc.howToStep2">Click below to carry your monthly bill range directly into our pre-screening form.</li>
+                <li data-i18n="calc.howToStep3">We review your 12-month tariff pattern and Clean Tech ITC fit before any site walk.</li>
+              </ol>
+            </div>
+
+            <div class="output-secondary-grid">
+              <div class="output-box">
+                <span class="output-label" data-i18n="calc.itcLabel">Federal Clean Tech ITC Reference</span>
+                <div class="output-figure-sm" data-i18n="calc.itcValue">Up to 30%</div>
+                <p class="output-sub" data-i18n="calc.itcSub">Refundable tax credit for taxable Canadian corporations; requires CRA prevailing wage &amp; apprenticeship compliance (otherwise 20%).</p>
+              </div>
+              <div class="output-box output-box-amber">
+                <span class="output-label" data-i18n="calc.outageLabel">Operational Continuity Value</span>
+                <p class="outage-note" id="calcOutageNote">
+                  High Spoilage Risk: Dedicated battery backup bridges short-to-medium outages for compressors and controls, helping prevent six-figure perishable inventory loss.
+                </p>
+              </div>
+            </div>
+
+            <!-- 強制免責聲明 -->
+            <div class="disclaimer-box" role="note">
+              <strong data-i18n="calc.disclaimerTitle">Preliminary Model Disclaimer:</strong>
+              <span data-i18n="calc.disclaimerText">
+                Figures shown are directional estimates for initial screening only—not a guaranteed savings quote or financial advice. Actual demand reduction, system sizing, and federal/provincial incentive eligibility must be verified using 12 consecutive months of BC Hydro billing/interval data and an on-site assessment by a BC-licensed electrical contractor or P.Eng.
+              </span>
+            </div>
+
+            <a href="#screening" id="calcCarryOverBtn" class="btn btn-amber btn-block" data-i18n="calc.ctaFromCalc">Submit Bill Range for Detailed Review</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 顧問與持牌 EPC 合作流程 -->
+    <section id="process" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="process.eyebrow">EXECUTION WORKFLOW</p>
+          <h2 class="section-title" data-i18n="process.title">Transparent Analysis. Licensed Local Execution.</h2>
+          <p class="section-subtitle" data-i18n="process.subtitle">
+            We focus strictly on objective tariff modeling and project development—never inflated projections. All engineering, permitting, and installation are performed by licensed BC partners.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num" data-i18n="process.step1Num">01</div>
+            <h3 class="step-title" data-i18n="process.step1Title">12-Month Tariff &amp; Interval Audit</h3>
+            <p class="step-desc" data-i18n="process.step1Desc">We review your historical BC Hydro bills (MGS / LGS) to separate fixed energy usage from avoidable peak demand spikes.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num" data-i18n="process.step2Num">02</div>
+            <h3 class="step-title" data-i18n="process.step2Title">Storage Sizing &amp; ITC Pre-Screening</h3>
+            <p class="step-desc" data-i18n="process.step2Desc">Model right-sized commercial battery capacity and map preliminary eligibility for Canada's Clean Technology ITC (up to 30%) and BC programs.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num" data-i18n="process.step3Num">03</div>
+            <h3 class="step-title" data-i18n="process.step3Title">Licensed BC EPC Site Walk</h3>
+            <p class="step-desc" data-i18n="process.step3Desc">Coordinate directly with Technical Safety BC licensed electrical contractors for switchgear inspection, interconnection review, and firm turnkey pricing.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num" data-i18n="process.step4Num">04</div>
+            <h3 class="step-title" data-i18n="process.step4Title">Commissioning &amp; Demand Control</h3>
+            <p class="step-desc" data-i18n="process.step4Desc">System commissioning with automated peak-shaving dispatch tuned to your facility's operating shifts and utility billing cycle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 電費與補貼資格初篩表單 -->
+    <section id="screening" class="section section-muted">
+      <div class="container form-container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="form.eyebrow">PROJECT INTAKE</p>
+          <h2 class="section-title" data-i18n="form.title">Electricity Bill &amp; Incentive Pre-Screening</h2>
+          <p class="section-subtitle" data-i18n="form.subtitle">
+            Share your baseline facility profile. We will follow up with a structured checklist to review your BC Hydro tariff and Clean Tech ITC fit.
+          </p>
+        </div>
+
+        <form id="screeningForm" class="intake-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="companyName" class="form-label" data-i18n="form.companyLabel">Company / Facility Name</label>
+              <input type="text" id="companyName" name="company_name" class="form-control" required data-i18n-placeholder="form.companyPlaceholder" placeholder="e.g., Fraser Valley Cold Storage Ltd.">
+            </div>
+
+            <div class="form-group">
+              <label for="formIndustry" class="form-label" data-i18n="form.industryLabel">Industry Sector</label>
+              <select id="formIndustry" name="industry" class="form-control" required>
+                <option value="" disabled selected data-i18n="form.industryPlaceholder">Select industry...</option>
+                <option value="cold_storage" data-i18n="calc.industryOptions.cold_storage">Cold Storage &amp; Food Processing</option>
+                <option value="manufacturing" data-i18n="calc.industryOptions.manufacturing">Small Manufacturing &amp; Woodwork</option>
+                <option value="supermarket" data-i18n="calc.industryOptions.supermarket">Supermarket &amp; Retail</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billRangeSelect" class="form-label" data-i18n="form.billRangeLabel">Monthly Electricity Bill Range (CAD)</label>
+              <select id="billRangeSelect" name="bill_range" class="form-control" required>
+                <option value="under_3k" data-i18n="form.billRanges.under_3k">Under $3,000 / month</option>
+                <option value="3k_8k" data-i18n="form.billRanges.3k_8k">$3,000 – $8,000 / month</option>
+                <option value="8k_20k" selected data-i18n="form.billRanges.8k_20k">$8,000 – $20,000 / month</option>
+                <option value="over_20k" data-i18n="form.billRanges.over_20k">Over $20,000 / month</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contactName" class="form-label" data-i18n="form.contactLabel">Contact Name</label>
+              <input type="text" id="contactName" name="contact_name" class="form-control" required data-i18n-placeholder="form.contactPlaceholder" placeholder="Full name &amp; role">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail" class="form-label" data-i18n="form.emailLabel">Business Email</label>
+            <input type="email" id="contactEmail" name="email" class="form-control" required data-i18n-placeholder="form.emailPlaceholder" placeholder="name@company.ca">
+          </div>
+
+          <div class="form-group">
+            <label for="facilityNotes" class="form-label" data-i18n="form.notesLabel">Peak Operating Hours / Notes (Optional)</label>
+            <textarea id="facilityNotes" name="notes" rows="3" class="form-control" data-i18n-placeholder="form.notesPlaceholder" placeholder="e.g., Refrigeration compressors peak 6 AM – 4 PM, interested in outage backup."></textarea>
+          </div>
+
+          <!-- 隱藏欄位：附帶試算器參考數值（僅供顧問了解背景） -->
+          <input type="hidden" id="hiddenEstKw" name="estimated_peak_kw" value="180">
+
+          <p class="consent-note" data-i18n="form.consentText">
+            By submitting, you agree to receive a direct project follow-up from Fraser Peak Advisory. We respect Canadian Anti-Spam Legislation (CASL) and never sell or share your contact details.
+          </p>
+
+          <div id="formFeedback" class="form-feedback" hidden role="status"></div>
+
+          <button type="submit" id="submitFormBtn" class="btn btn-primary btn-block" data-i18n="form.submitBtn">
+            Request Pre-Screening Assessment
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand" data-brand="name">Fraser Peak Advisory</div>
+        <p class="footer-tagline" data-i18n="footer.tagline">
+          Independent Commercial Energy Storage &amp; Tariff Advisory for British Columbia.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <p>
+          <strong data-i18n="footer.regionLabel">Service Region:</strong>
+          <span data-i18n="footer.regionValue">Lower Mainland, Fraser Valley &amp; Vancouver Island, BC</span>
+        </p>
+        <p>
+          <strong data-i18n="footer.contactLabel">Advisory Desk:</strong>
+          <a href="#screening" data-i18n="footer.contactAction">Request Pre-Screening Form →</a>
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footer.copyright">© 2026 Fraser Peak Advisory. All rights reserved.</p>
+      <p class="footer-legal" data-i18n="footer.legalNote">
+        All engineering, permitting, and electrical installations are performed by independent, Technical Safety BC licensed electrical contractors.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 核心語系與互動腳本 -->
+  <script src="./i18n.js" defer></script>
+  <script src="./app.js" defer></script>
+  <!-- 預留 AI 客服 Widget 掛載點（由另一位工程師負責建立 ai-concierge-widget.js） -->
+  <script src="./ai-concierge-widget.js" defer></script>
+</body>
+</html>
