@@ -183,12 +183,12 @@
     .launcher {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: linear-gradient(135deg, #0f2942 0%, #0d6e6e 100%);
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 12px 18px;
+      padding: 6px 16px 6px 6px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
@@ -199,12 +199,36 @@
       transform: translateY(-2px);
       box-shadow: 0 14px 30px rgba(15, 41, 66, 0.35);
     }
+    .avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .launcher-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: block;
+    }
+    .header-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: block;
+    }
     .launcher-dot {
-      width: 9px;
-      height: 9px;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: #34d399;
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+      border: 2px solid #0f2942;
     }
     .panel {
       display: none;
@@ -229,6 +253,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+    .header-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
     .header-title {
       font-size: 14px;
@@ -392,9 +422,15 @@
     container.innerHTML = `
       <div class="panel ${state.isOpen ? 'open' : ''}" role="dialog" aria-label="${escapeHtml(t.title)}">
         <div class="header">
-          <div>
-            <div class="header-title">${escapeHtml(t.title)}</div>
-            <div class="header-sub">${escapeHtml(isLive ? t.subtitleLive : t.subtitleLocal)}</div>
+          <div class="header-profile">
+            <span class="avatar-wrap">
+              <img src="./assets/ai-advisor-avatar.jpg" alt="Fraser Peak Advisor" class="header-avatar" />
+              <span class="launcher-dot"></span>
+            </span>
+            <div>
+              <div class="header-title">${escapeHtml(t.title)}</div>
+              <div class="header-sub">${escapeHtml(isLive ? t.subtitleLive : t.subtitleLocal)}</div>
+            </div>
           </div>
           <div class="header-actions">
             <button type="button" class="close-btn" id="bc-close-btn" aria-label="Close">✕</button>
@@ -409,7 +445,10 @@
         <div class="footer-note">${escapeHtml(t.disclaimer)}</div>
       </div>
       <button type="button" class="launcher" id="bc-launcher" style="display:${state.isOpen ? 'none' : 'flex'}">
-        <span class="launcher-dot"></span>
+        <span class="avatar-wrap">
+          <img src="./assets/ai-advisor-avatar.jpg" alt="Fraser Peak Advisor" class="launcher-avatar" />
+          <span class="launcher-dot"></span>
+        </span>
         <span>${escapeHtml(t.title)}</span>
       </button>
     `;
