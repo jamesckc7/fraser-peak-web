@@ -131,26 +131,39 @@ async function callGemini(apiKey, systemPrompt, history, userMessage) {
   }
   contents.push({ role: 'user', parts: [{ text: userMessage }] });
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents,
-      generationConfig: {
-        temperature: 0.35,
-        maxOutputTokens: 350
-      }
-    })
-  });
+  const models = ['gemini-2.5-flash', 'gemini-3.6-flash', 'gemini-flash-latest'];
+  let lastError = '';
 
-  if (!res.ok) {
-    throw new Error(`Gemini API error: ${res.status}`);
+  for (const model of models) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
+        generationConfig: {
+          temperature: 0.35,
+          maxOutputTokens: 500,
+          thinkingConfig: { thinkingBudget: 0 }
+        }
+      })
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return text.trim();
+    }
+
+    const errBody = await res.text().catch(() => '');
+    lastError = `${model} -> ${res.status}: ${errBody.slice(0, 200)}`;
+    if (res.status !== 404) {
+      break;
+    }
   }
-  const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  return text.trim();
+
+  throw new Error(`Gemini API error: ${lastError}`);
 }
 
 async function callOpenAI(apiKey, systemPrompt, history, userMessage) {

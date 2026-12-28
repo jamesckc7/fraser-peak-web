@@ -1,4 +1,4 @@
-name = "bc-ess-ai-concierge"
+name = "fraserpeak-ai"
 main = "worker-ai-concierge.js"
 compatibility_date = "2025-01-01"
 
@@ -6,7 +6,7 @@ compatibility_date = "2025-01-01"
 # 建議優先使用 Gemini 免費額度；亦可改為 "openai"
 AI_PROVIDER = "gemini"
 # 上線時請將 "*" 改為您的正式 Cloudflare Pages 網域，例如 "https://your-domain.ca"
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://fraserpeak.pages.dev"
 
 # 機密金鑰嚴禁寫在此檔案中！請於終端機執行以下指令注入：
 #   wrangler secret put GEMINI_API_KEY
