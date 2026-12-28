@@ -131,24 +131,30 @@ async function callGemini(apiKey, systemPrompt, history, userMessage) {
   }
   contents.push({ role: 'user', parts: [{ text: userMessage }] });
 
-  const models = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'];
+  const models = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
   let lastError = '';
 
   for (const model of models) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents,
-        generationConfig: {
-          temperature: 0.35,
-          maxOutputTokens: 500,
-          thinkingConfig: { thinkingBudget: 0 }
-        }
-      })
-    });
+    let res;
+    try {
+      res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: {
+            temperature: 0.35,
+            maxOutputTokens: 1200
+          }
+        })
+      });
+    } catch (fetchErr) {
+      lastError = `${model} -> timeout/network: ${fetchErr.message}`;
+      continue;
+    }
 
     if (res.ok) {
       const data = await res.json();
