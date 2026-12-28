@@ -412,7 +412,12 @@
   <!-- 核心語系與互動腳本 -->
   <script src="./i18n.js" defer></script>
   <script src="./app.js" defer></script>
-  <!-- 預留 AI 客服 Widget 掛載點（由另一位工程師負責建立 ai-concierge-widget.js） -->
+  <!-- AI 客服 Worker 連線設定（純公開網址，無任何 API Key） -->
+  <script>
+    window.BC_ESS_CONFIG = {
+      workerUrl: "https://fraserpeak-ai.ipostock.workers.dev"
+    };
+  </script>
   <script src="./ai-concierge-widget.js" defer></script>
 </body>
 </html>
