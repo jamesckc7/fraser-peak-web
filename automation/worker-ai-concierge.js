@@ -131,7 +131,7 @@ async function callGemini(apiKey, systemPrompt, history, userMessage) {
   }
   contents.push({ role: 'user', parts: [{ text: userMessage }] });
 
-  const models = ['gemini-2.5-flash', 'gemini-3.6-flash', 'gemini-flash-latest'];
+  const models = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'];
   let lastError = '';
 
   for (const model of models) {
@@ -158,7 +158,7 @@ async function callGemini(apiKey, systemPrompt, history, userMessage) {
 
     const errBody = await res.text().catch(() => '');
     lastError = `${model} -> ${res.status}: ${errBody.slice(0, 200)}`;
-    if (res.status !== 404) {
+    if (res.status !== 404 && res.status !== 503 && res.status !== 429) {
       break;
     }
   }
