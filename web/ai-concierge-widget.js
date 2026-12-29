@@ -156,6 +156,7 @@
     lang: detectInitialLang(),
     isOpen: false,
     isSending: false,
+    isSpeaking: false,
     messages: [],
     history: []
   };
@@ -204,6 +205,24 @@
       display: inline-flex;
       flex-shrink: 0;
       border-radius: 50%;
+    }
+    .avatar-wrap.speaking::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.85);
+      animation: advisor-pulse 1.15s ease-out infinite;
+      pointer-events: none;
+    }
+    .avatar-wrap.speaking .header-avatar {
+      transform: scale(1.04);
+      transition: transform 0.25s ease;
+    }
+    @keyframes advisor-pulse {
+      0% { transform: scale(0.96); opacity: 0.9; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
     }
     .launcher-avatar {
       width: 68px;
@@ -426,7 +445,7 @@
       <div class="panel ${state.isOpen ? 'open' : ''}" role="dialog" aria-label="${escapeHtml(t.title)}">
         <div class="header">
           <div class="header-profile">
-            <span class="avatar-wrap">
+            <span class="avatar-wrap ${(state.isSending || state.isSpeaking) ? 'speaking' : ''}" id="bc-header-avatar-wrap">
               <img src="./assets/ai-advisor-avatar.jpg" alt="Fraser Peak Advisor" class="header-avatar" />
               <span class="launcher-dot"></span>
             </span>
@@ -544,9 +563,54 @@
 
     state.history.push({ role: 'user', content: text });
     state.history.push({ role: 'assistant', content: replyText });
-    state.messages.push({ role: 'bot', text: replyText, suggestForm });
+
+    const botMsg = { role: 'bot', text: '', suggestForm: false };
+    state.messages.push(botMsg);
     state.isSending = false;
+    state.isSpeaking = true;
     render();
+
+    const msgBox = shadow.getElementById('bc-messages');
+    const msgNodes = msgBox ? msgBox.querySelectorAll('.msg.bot') : [];
+    const targetNode = msgNodes.length ? msgNodes[msgNodes.length - 1] : null;
+
+    if (!targetNode || !replyText) {
+      botMsg.text = replyText;
+      botMsg.suggestForm = suggestForm;
+      state.isSpeaking = false;
+      render();
+      return;
+    }
+
+    let cursor = 0;
+    const step = replyText.length > 180 ? 4 : 2;
+    const timer = setInterval(() => {
+      cursor = Math.min(replyText.length, cursor + step);
+      botMsg.text = replyText.slice(0, cursor);
+      targetNode.innerHTML = formatRichText(botMsg.text);
+      if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
+
+      if (cursor >= replyText.length) {
+        clearInterval(timer);
+        botMsg.suggestForm = suggestForm;
+        state.isSpeaking = false;
+        const wrap = shadow.getElementById('bc-header-avatar-wrap');
+        if (wrap) wrap.classList.remove('speaking');
+        if (suggestForm) {
+          const btnWrap = document.createElement('div');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'form-cta';
+          btn.textContent = I18N[state.lang].jumpToForm;
+          btn.addEventListener('click', scrollToAssessmentForm);
+          btnWrap.appendChild(btn);
+          targetNode.appendChild(btnWrap);
+          if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
+        }
+        const input = shadow.getElementById('bc-chat-input');
+        if (input && state.isOpen) input.focus();
+      }
+    }, 18);
   }
 
   // 監聽主站若切換語言（透過自訂事件或 html[lang] 屬性變動），自動同步 Widget 語系
