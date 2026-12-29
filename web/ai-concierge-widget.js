@@ -212,33 +212,30 @@
       align-self: flex-start;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
+      justify-content: center;
+      padding: 12px 15px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
+      border-radius: 16px;
       border-bottom-left-radius: 4px;
-      color: #64748b;
-      font-size: 12px;
-      font-weight: 500;
     }
     .typing-dots {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
     .typing-dots span {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #64748b;
+      background: #94a3b8;
       animation: ios-typing 1.2s ease-in-out infinite;
     }
-    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
     @keyframes ios-typing {
-      0%, 60%, 100% { opacity: 0.28; transform: translateY(0); }
-      30% { opacity: 1; transform: translateY(-2px); }
+      0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-4px); }
     }
     .launcher-avatar {
       width: 68px;
@@ -467,7 +464,7 @@
             </span>
             <div>
               <div class="header-title">${escapeHtml(t.title)}</div>
-              <div class="header-sub" id="bc-header-sub">${escapeHtml((state.isSending || state.isSpeaking) ? t.typingLabel : (isLive ? t.subtitleLive : t.subtitleLocal))}</div>
+              <div class="header-sub" id="bc-header-sub">${escapeHtml(isLive ? t.subtitleLive : t.subtitleLocal)}</div>
             </div>
           </div>
           <div class="header-actions">
@@ -511,7 +508,8 @@
     if (state.isSending) {
       const typingDiv = document.createElement('div');
       typingDiv.className = 'typing-bubble';
-      typingDiv.innerHTML = `<span class="typing-dots"><span></span><span></span><span></span></span><span>${escapeHtml(t.typingLabel)}</span>`;
+      typingDiv.setAttribute('aria-label', t.typingLabel);
+      typingDiv.innerHTML = '<span class="typing-dots"><span></span><span></span><span></span></span>';
       msgBox.appendChild(typingDiv);
     }
     msgBox.scrollTop = msgBox.scrollHeight;
