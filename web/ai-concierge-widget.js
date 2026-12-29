@@ -49,6 +49,7 @@
       title: 'BC Commercial ESS Advisor',
       subtitleLive: 'AI Pre-Screening • BC Hydro & ITC',
       subtitleLocal: 'Quick Assessment • BC Commercial Storage',
+      typingLabel: 'Typing...',
       welcome:
         'Hello. I can help pre-screen your BC facility for commercial battery storage, BC Hydro demand charge reduction, and federal Clean Tech ITC eligibility.\n\nNote: This is general guidance only—exact sizing and pricing require reviewing your utility bills with a licensed BC electrical partner.',
       placeholder: 'Ask about demand charges, ITC, or installation...',
@@ -67,6 +68,7 @@
       title: 'BC 商用儲能初篩顧問',
       subtitleLive: 'AI 線上初篩 • BC Hydro 與聯邦補貼',
       subtitleLocal: '快速資格評估 • BC 本地商用儲能',
+      typingLabel: '打字中...',
       welcome:
         '您好，這裡可以協助初步評估 BC 省商業設施導入儲能的可行性，包含 BC Hydro 需量電費（Demand Charge）削峰、聯邦 Clean Tech ITC 資格方向與施工流程。\n\n提醒：本工具僅提供初步方向參考，實際規格與報價須審閱貴廠電費帳單並由 BC 本地持牌電工評估後才能確認。',
       placeholder: '詢問需量電費、Clean Tech ITC 補貼或施工方式...',
@@ -206,23 +208,37 @@
       flex-shrink: 0;
       border-radius: 50%;
     }
-    .avatar-wrap.speaking::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
+    .typing-bubble {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      border-bottom-left-radius: 4px;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      border: 2px solid rgba(52, 211, 153, 0.85);
-      animation: advisor-pulse 1.15s ease-out infinite;
-      pointer-events: none;
+      background: #64748b;
+      animation: ios-typing 1.2s ease-in-out infinite;
     }
-    .avatar-wrap.speaking .header-avatar {
-      transform: scale(1.04);
-      transition: transform 0.25s ease;
-    }
-    @keyframes advisor-pulse {
-      0% { transform: scale(0.96); opacity: 0.9; }
-      70% { transform: scale(1.22); opacity: 0; }
-      100% { transform: scale(1.22); opacity: 0; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes ios-typing {
+      0%, 60%, 100% { opacity: 0.28; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-2px); }
     }
     .launcher-avatar {
       width: 68px;
@@ -445,13 +461,13 @@
       <div class="panel ${state.isOpen ? 'open' : ''}" role="dialog" aria-label="${escapeHtml(t.title)}">
         <div class="header">
           <div class="header-profile">
-            <span class="avatar-wrap ${(state.isSending || state.isSpeaking) ? 'speaking' : ''}" id="bc-header-avatar-wrap">
+            <span class="avatar-wrap" id="bc-header-avatar-wrap">
               <img src="./assets/ai-advisor-avatar.jpg" alt="Fraser Peak Advisor" class="header-avatar" />
               <span class="launcher-dot"></span>
             </span>
             <div>
               <div class="header-title">${escapeHtml(t.title)}</div>
-              <div class="header-sub">${escapeHtml(isLive ? t.subtitleLive : t.subtitleLocal)}</div>
+              <div class="header-sub" id="bc-header-sub">${escapeHtml((state.isSending || state.isSpeaking) ? t.typingLabel : (isLive ? t.subtitleLive : t.subtitleLocal))}</div>
             </div>
           </div>
           <div class="header-actions">
@@ -492,6 +508,12 @@
       }
       msgBox.appendChild(div);
     });
+    if (state.isSending) {
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'typing-bubble';
+      typingDiv.innerHTML = `<span class="typing-dots"><span></span><span></span><span></span></span><span>${escapeHtml(t.typingLabel)}</span>`;
+      msgBox.appendChild(typingDiv);
+    }
     msgBox.scrollTop = msgBox.scrollHeight;
 
     const chipsBox = shadow.getElementById('bc-chips');
@@ -594,8 +616,11 @@
         clearInterval(timer);
         botMsg.suggestForm = suggestForm;
         state.isSpeaking = false;
-        const wrap = shadow.getElementById('bc-header-avatar-wrap');
-        if (wrap) wrap.classList.remove('speaking');
+        const subEl = shadow.getElementById('bc-header-sub');
+        if (subEl) {
+          const tNow = I18N[state.lang];
+          subEl.textContent = Boolean(CONFIG.workerUrl) ? tNow.subtitleLive : tNow.subtitleLocal;
+        }
         if (suggestForm) {
           const btnWrap = document.createElement('div');
           const btn = document.createElement('button');
