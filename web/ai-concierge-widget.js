@@ -225,11 +225,13 @@
       gap: 5px;
     }
     .typing-dots span {
+      display: block;
+      flex-shrink: 0;
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #94a3b8;
-      animation: ios-typing 1.2s ease-in-out infinite;
+      background: #64748b;
+      animation: ios-typing 1.1s ease-in-out infinite;
     }
     .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
@@ -551,6 +553,7 @@
     state.isSending = true;
     render();
 
+    const startedAt = Date.now();
     let replyText = '';
     let suggestForm = false;
 
@@ -579,6 +582,11 @@
       const local = getLocalReply(text, state.lang);
       replyText = local.text;
       suggestForm = local.suggestForm;
+    }
+
+    const elapsed = Date.now() - startedAt;
+    if (elapsed < 450) {
+      await new Promise((r) => setTimeout(r, 450 - elapsed));
     }
 
     state.history.push({ role: 'user', content: text });
