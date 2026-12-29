@@ -46,12 +46,12 @@
 
   const I18N = {
     en: {
-      title: 'BC Commercial ESS Advisor',
+      title: 'Jennifer • BC Commercial ESS Advisor',
       subtitleLive: 'AI Pre-Screening • BC Hydro & ITC',
       subtitleLocal: 'Quick Assessment • BC Commercial Storage',
       typingLabel: 'Typing...',
       welcome:
-        'Hello. I can help pre-screen your BC facility for commercial battery storage, BC Hydro demand charge reduction, and federal Clean Tech ITC eligibility.\n\nNote: This is general guidance only—exact sizing and pricing require reviewing your utility bills with a licensed BC electrical partner.',
+        'This is Jennifer, how can I help you today?\n\nI can help pre-screen your BC facility for commercial battery storage, BC Hydro demand charge reduction, and federal Clean Tech ITC eligibility.\n\nNote: This is preliminary guidance only—exact sizing and pricing require reviewing your utility bills with a licensed BC electrical partner.',
       placeholder: 'Ask about demand charges, ITC, or installation...',
       send: 'Send',
       jumpToForm: 'Go to Assessment Form →',
@@ -65,12 +65,12 @@
       leadPromptHint: 'Tip: Share your monthly BC Hydro bill range (e.g., $3,000–$10,000/mo) and peak operating hours, or use the assessment form below.'
     },
     'zh-TW': {
-      title: 'BC 商用儲能初篩顧問',
+      title: 'Jennifer • BC 商用儲能初篩顧問',
       subtitleLive: 'AI 線上初篩 • BC Hydro 與聯邦補貼',
       subtitleLocal: '快速資格評估 • BC 本地商用儲能',
       typingLabel: '打字中...',
       welcome:
-        '您好，這裡可以協助初步評估 BC 省商業設施導入儲能的可行性，包含 BC Hydro 需量電費（Demand Charge）削峰、聯邦 Clean Tech ITC 資格方向與施工流程。\n\n提醒：本工具僅提供初步方向參考，實際規格與報價須審閱貴廠電費帳單並由 BC 本地持牌電工評估後才能確認。',
+        '您好，我是 Jennifer，請問今天有什麼可以幫您的嗎？\n\n我可以協助初步評估 BC 省商業設施導入儲能的可行性，包含 BC Hydro 需量電費（Demand Charge）削峰、聯邦 Clean Tech ITC 資格方向與施工流程。\n\n提醒：本工具僅提供初步方向參考，實際規格與報價須審閱貴廠電費帳單並由 BC 本地持牌電工評估後才能確認。',
       placeholder: '詢問需量電費、Clean Tech ITC 補貼或施工方式...',
       send: '發送',
       jumpToForm: '前往填寫初篩表單 →',
@@ -459,7 +459,7 @@
         <div class="header">
           <div class="header-profile">
             <span class="avatar-wrap" id="bc-header-avatar-wrap">
-              <img src="./assets/ai-advisor-avatar.jpg" alt="Fraser Peak Advisor" class="header-avatar" />
+              <img src="./assets/ai-advisor-avatar.jpg" alt="Jennifer - Fraser Peak Advisor" class="header-avatar" />
               <span class="launcher-dot"></span>
             </span>
             <div>
@@ -481,7 +481,7 @@
       </div>
       <button type="button" class="launcher" id="bc-launcher" style="display:${state.isOpen ? 'none' : 'flex'}">
         <span class="avatar-wrap">
-          <img src="./assets/ai-advisor-avatar.jpg" alt="Fraser Peak Advisor" class="launcher-avatar" />
+          <img src="./assets/ai-advisor-avatar.jpg" alt="Jennifer - Fraser Peak Advisor" class="launcher-avatar" />
           <span class="launcher-dot"></span>
         </span>
         <span>${escapeHtml(t.title)}</span>
