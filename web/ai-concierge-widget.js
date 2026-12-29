@@ -183,52 +183,55 @@
     .launcher {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       background: linear-gradient(135deg, #0f2942 0%, #0d6e6e 100%);
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 6px 16px 6px 6px;
+      padding: 6px 20px 6px 6px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(15, 41, 66, 0.28);
+      box-shadow: 0 12px 28px rgba(15, 41, 66, 0.32);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .launcher:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(15, 41, 66, 0.35);
+      box-shadow: 0 16px 34px rgba(15, 41, 66, 0.40);
     }
     .avatar-wrap {
       position: relative;
       display: inline-flex;
       flex-shrink: 0;
+      border-radius: 50%;
     }
     .launcher-avatar {
-      width: 34px;
-      height: 34px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      object-position: center 20%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
       display: block;
     }
     .header-avatar {
-      width: 38px;
-      height: 38px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      object-position: center 20%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
       display: block;
     }
     .launcher-dot {
       position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 10px;
-      height: 10px;
+      right: 2px;
+      bottom: 2px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #34d399;
-      border: 2px solid #0f2942;
+      border: 2.5px solid #0f2942;
     }
     .panel {
       display: none;

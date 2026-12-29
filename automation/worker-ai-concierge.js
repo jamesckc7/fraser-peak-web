@@ -131,7 +131,7 @@ async function callGemini(apiKey, systemPrompt, history, userMessage) {
   }
   contents.push({ role: 'user', parts: [{ text: userMessage }] });
 
-  const models = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+  const models = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.6-flash'];
   let lastError = '';
 
   for (const model of models) {
@@ -141,7 +141,7 @@ async function callGemini(apiKey, systemPrompt, history, userMessage) {
       res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(6000),
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents,
