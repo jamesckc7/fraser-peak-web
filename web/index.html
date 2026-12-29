@@ -412,12 +412,7 @@
   <!-- 核心語系與互動腳本 -->
   <script src="./i18n.js" defer></script>
   <script src="./app.js" defer></script>
-  <!-- AI 客服 Worker 連線設定（純公開網址，無任何 API Key） -->
-  <script>
-    window.BC_ESS_CONFIG = {
-      workerUrl: "https://fraserpeak-ai.ipostock.workers.dev"
-    };
-  </script>
-  <script src="./ai-concierge-widget.js?v=20261228" defer></script>
+  <!-- AI 客服 Worker 連線設定（透過 data-worker-url 掛載，零 inline script） -->
+  <script src="./ai-concierge-widget.js?v=20261228" data-worker-url="https://fraserpeak-ai.ipostock.workers.dev" defer></script>
 </body>
 </html>
